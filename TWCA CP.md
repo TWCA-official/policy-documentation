@@ -25,6 +25,7 @@
 | 2.8 | 2026/6/8 | TWCA PMA | Certificate Policies for SSL Certificates and EV SSL Certificates merged into "TWCA CYBER CA CP/CPS"; original contents removed. |
 | 2.8.1 | 2026/9/15 | TWCA PMA | 1.1: Added a statement of adherence to the CCADB Policy and to root store program policies, pursuant to CCADB Policy Section 4 effective September 15, 2026. No other change. |
 | 2.9 | 2026/11/1 | TWCA PMA | Certificate Policy for S/MIME Certificates merged into "TWCA S/MIME CP/CPS"; original contents removed. 1.2.1: Removed the S/MIME Certificate OID. 1.2.2: Removed the S/MIME BR certificate type OID table. 1.4: Removed S/MIME Certificate from the Class 3 assurance level. 2.2, 2.3, 3.2.2, 4.2.2, 4.9, 4.10.2, 5.7.1, 9.6.1: Removed the S/MIME BR provisions. 8.4, 8.7: Generalised the provisions previously specific to S/MIME certificates so that they apply to publicly trusted certificates. 1.2.2: Removed the CA/Browser Forum Certificate Policy OID table, which no longer applies to any certificate type governed by this Policy; the general OID provision was retained in 1.2.1. 6.5.1: Removed the reference to the CA/Browser Forum "Network and Certificate System Security Requirements". Appendix I: Removed the CABF (CA/Browser Forum) glossary entry. Appendix II: Removed the S/MIME and S/MIME BR acronyms. |
+| 2.9.1 | 2026/11/30 | TWCA PMA | CA certificates may have the digitalSignature bit set in the keyUsage extension. Root CA certificates already issued and still within their validity period retain their original content. |
 
 ---
 
@@ -944,7 +945,7 @@ If a Subscriber uses a hardware cryptographic module (such as an IC card), it is
 
 Restrictions on key usage purposes are recorded in the Key Usage extension field of the X.509 certificate.
 
-CA certificates shall only have the `keyCertSign` and `cRLSign` bits set, which may only be used for certificate signing and Certificate Revocation List (CRL) signing.
+CA certificates shall have the `keyCertSign` and `cRLSign` bits set, which are used for certificate signing and Certificate Revocation List (CRL) signing, and may also have the `digitalSignature` bit set. No other bits shall be set in CA certificates.
 
 Subscriber signature certificates shall have the `digitalSignature` and/or `nonRepudiation` bits set. Encryption certificates shall have the `keyEncipherment` and/or `dataEncipherment` bits set.
 
@@ -1113,6 +1114,8 @@ No stipulation.
 ## 7.1 Certificate Profile
 
 The format of certificates issued by each Certification Authority (CA) shall be specified in its Certification Practice Statement (CPS) or related operational guidelines.
+
+Root CA certificates issued before the effective date of this version of the Policy and still within their validity period retain their original content, including their serial number, signature algorithm, key size, validity period, and extensions (including the provisions of Sections 6.1.5, 6.3.2, and 7.1.3).
 
 ### 7.1.1 Version Number(s)
 
@@ -1491,4 +1494,4 @@ Refers to the process where a Certification Authority, in accordance with its Ce
 | **RSA** | Rivest, Shamir, Adleman (Encryption Algorithm) |
 | **SLH-DSA** | Stateless Hash-based Digital Signature Algorithm |
 | **TCSEC** | Trusted Computer System Evaluation Criteria |
-| **URL** | Universal Resources Location |
+| **URL** | Universal Resources Location |

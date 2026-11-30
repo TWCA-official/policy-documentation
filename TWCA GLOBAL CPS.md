@@ -1,6 +1,6 @@
 # TAIWAN-CA INC. GLOBAL Certification Authority Certification Practice Statement (TWCA GLOBAL CA CPS)
 
-**(Version 3.4)**
+**(Version 3.5)**
 
 Effective Date: 2026/11/30
 
@@ -25,6 +25,7 @@ Effective Date: 2026/11/30
 | 3.2 | 2026/07/20 | TWCA PMA | Added developer role. Added vulnerability response and remediation timelines. |
 | 3.3 | 2026/11/01 | TWCA PMA | Removed S/MIME certificate-related content, which is now governed by the separately issued TAIWAN-CA INC. S/MIME Certificate Policy and Certification Practice Statement. Removed Section 3.2.3 (Email Mailbox Control Validation) and its subsections, Section 4.2.2.1 (CAA Records Validation), and Section 4.2.2.2 (MPIC); renumbered former Sections 3.2.4 to 3.2.7 as Sections 3.2.3 to 3.2.6. Revised Sections 1.1, 1.2, 1.4.2, 3.1.1, 3.2, 3.2.2, 3.3.1, 4.3.1, 4.9.1.1, 4.9.5, 4.9.13 to 4.9.16, 5.7.1, 6.3.2, 7.1.2, 8.4, 8.5, 8.7, 9.6.1, 9.12.1, 9.15, 9.16.3, and Appendices I and II. Removed Online Certificate Status Protocol (OCSP) provisions, which applied only to S/MIME certificates: Sections 4.9.9 and 7.3 (including 7.3.1 and 7.3.2) now state that OCSP is not provided for the certificate types within the scope of this Statement, and Sections 4.9, 4.9.1.2, 4.9.6, 4.9.10, 4.10.1, 4.10.2 and 9.6.4 were revised to reference the CRL only. Removed from Appendix I the glossary entries for Public Suffix List, Bugzilla, Certification Authority Authorization and Multi-Perspective Issuance Corroboration, and from Appendix II the acronyms CAA, MPIC and TLS BR, all of which became unused. Added to Section 1.1 a declaration of adherence to the CCADB Policy and the root program policies, together with a statement that the scope of this Statement covers InfoSec, AATL and Time-Stamping Certificates. |
 | 3.4 | 2026/11/30 | TWCA PMA | (1) Sections 1.1 and 3.1.1: stated that TWCA InfoSec User CA is governed by this Statement and does not issue S/MIME Certificates, and that the Subscriber Certificates it issues contain neither the id-kp-emailProtection Extended Key Usage nor an rfc822Name; because that CA certificate contains id-kp-emailProtection, it remains within the scope of the S/MIME BR audit. (2) Section 1.4.2: removed "email applications". (3) Section 3.1.1: removed TWCA Global Root CA G2 (no valid Subordinate CA certificate remains under it) and noted that it is managed under the S/MIME Certificate Policy and Certification Practice Statement. |
+| 3.5 | 2026/11/30 | TWCA PMA | Revised the OCSP statement. Root CA certificates already issued and still within their validity period retain their original content. Revised the certificatePolicies extension requirements for CA certificates. |
 
 ---
 
@@ -789,7 +790,7 @@ No stipulation.
 
 ### 4.9.9 On-Line Revocation/Status Checking Availability
 
-This Certification Center does not provide Online Certificate Status Protocol (OCSP) services for the certificate types within the scope of this Statement. The status of certificates issued by this Certification Center is made available through the Certificate Revocation List (CRL) published in the Repository, at the issuance frequency specified in Section 4.9.7.
+The authorityInformationAccess extension of some certificates contains an Online Certificate Status Protocol (OCSP) URL. Relying Parties shall check certificate status using the Certificate Revocation List (CRL) published in the Repository, at the issuance frequency specified in Section 4.9.7.
 
 ### 4.9.10 On-Line Revocation Checking Requirements
 
@@ -1583,6 +1584,8 @@ The timestamp certificates issued by this Certification Center are provided to t
 
 ## 7.1 Certificate Profile
 
+Root CA certificates issued before the effective date of this version of this Statement and still within their validity period retain their original content, including their serial number, signature algorithm, key size, validity period, and extensions; in particular, the self-signed certificate of TWCA Root Certification Authority uses sha1WithRSAEncryption, which is not listed in Section 7.1.3.
+
 ### 7.1.1 Version
 
 The certificates of this Certification Center and the certificates issued to Subscribers are X.509 v3.
@@ -1615,7 +1618,7 @@ Certificates issued by this Certification Center do not use the nameConstraints 
 
 ### 7.1.6 Certificate Policy Object Identifier
 
-Certificates issued by this Certification Center include the Certificate Policy Object Identifier defined by the Certificate Policy in the certificatePolicies Extension within the certificate.
+Subscriber Certificates issued by this Certification Center include the Certificate Policy Object Identifier defined by the Certificate Policy in the certificatePolicies Extension within the certificate. Subordinate CA certificates and Cross Certificates issued by the Root CAs of this Certification Center may instead contain anyPolicy (2.5.29.32.0) in the certificatePolicies Extension. Self-signed Root CA certificates and OCSP Responder certificates do not contain the certificatePolicies Extension.
 
 ### 7.1.7 Policy Constraints Extension Usage
 
@@ -1643,15 +1646,15 @@ For detailed contents of each field, please refer to the Certificate and CRL Pro
 
 ## 7.3 OCSP Profile
 
-This Certification Center does not provide Online Certificate Status Protocol (OCSP) services for the certificate types within the scope of this Statement. Certificate status is made available through the Certificate Revocation List (CRL) described in Section 7.2.
+The authorityInformationAccess extension of some certificates contains an Online Certificate Status Protocol (OCSP) URL. Relying Parties shall check certificate status using the Certificate Revocation List (CRL) described in Section 7.2.
 
 ### 7.3.1 Version
 
-Not applicable; this Certification Center does not provide OCSP services for the certificate types within the scope of this Statement.
+No stipulation.
 
 ### 7.3.2 OCSP Extensions
 
-Not applicable; this Certification Center does not provide OCSP services for the certificate types within the scope of this Statement.
+No stipulation.
 
 # 8. Compliance Audit and Other Assessments
 
